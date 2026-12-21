@@ -5,7 +5,9 @@ After=graphical-session.target
 
 [Service]
 Type=oneshot
-ExecStart=/bin/sh -c 'echo "$$(date +"%%Y-%%m-%%d %%H:%%M:%%S.%%3N") %u" >> "%h/gui-dater-logger.txt"'
+#ExecStart=/bin/sh -c 'echo "$$(date +"%%Y-%%m-%%d %%H:%%M:%%S.%%3N") %u" >> "%h/gui-dater-logger.txt"'
+ExecStart=/bin/sh -c 'f="%h/gui-dater-logger.txt"; [ -n "$$(tail -c1 "$$f" 2>/dev/null)" ] && echo >> "$$f"; printf "%%s %%s: " "$$(date +"%%F %%T.%%3N")" "%u" >> "$$f"'
+ExecStop=/bin/sh -c 'echo "[$$(date +"%%F %%T.%%3N")]" >> "%h/gui-dater-logger.txt"'
 RemainAfterExit=yes
 
 [Install]
