@@ -1,0 +1,15 @@
+[Unit]
+Description=Zapis daty i czasu uruchomienia systemu
+Wants=time-sync.target
+After=time-sync.target
+
+[Service]
+Type=oneshot
+#ExecStart=/bin/sh -c 'date +"%%Y-%%m-%%d %%H:%%M:%%S.%%3N" >> /var/log/boot-dater-logger.txt'
+#ExecStart=/bin/sh -c 'date -d "$$(cut -d" " -f1 /proc/uptime) seconds ago" +"%%Y-%%m-%%d %%H:%%M:%%S.%%3N" >> /var/log/boot-dater-logger.txt'
+#ExecStart=/bin/sh -c 'echo "$$(date +"%%Y-%%m-%%d %%H:%%M:%%S.%%3N") $$(uname -r)" >> /var/log/boot-dater-logger.txt'
+ExecStart=/bin/sh -c 'echo "$$(date -d "$$(cut -d" " -f1 /proc/uptime) seconds ago" +"%%Y-%%m-%%d %%H:%%M:%%S.%%3N") $$(uname -r)" >> /var/log/boot-dater-logger.txt'
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
