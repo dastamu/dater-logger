@@ -1,5 +1,5 @@
 [Unit]
-Description=Zapis daty i czasu uruchomienia systemu
+Description=Recording the date and time of system startup
 Wants=time-sync.target
 After=time-sync.target
 
